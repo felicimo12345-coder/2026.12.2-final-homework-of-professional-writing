@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把一千首歌揣进口袋之后｜iPod 与 iTunes 的协同性设计分析</title>
+<meta name="description" content="设计解剖课程作业汇报：第一代 iPod（2001）为什么把曲库管理交给电脑端 iTunes，设备只负责浏览与播放。">
+<link rel="stylesheet" href="assets/css/style.css">
+<noscript><style>
+  [data-reveal],[data-blur],[data-blur] .w{opacity:1!important;transform:none!important;filter:none!important}
+  .hero-title .lnw > span{transform:none!important}
+  .stage-canvas{display:none}
+  .stage-fallback{display:block;position:absolute;right:6vw;top:50%;transform:translateY(-50%);width:min(520px,46vw)}
+  .wheel-panel,.sync-ctrl{display:none}
+</style></noscript>
+</head>
+<body>
+<canvas id="bgLines" aria-hidden="true"></canvas>
+<div class="bg-veil" aria-hidden="true"></div>
+
+<!-- 顶部导航 -->
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark">FN</span>
+      <span class="brand-txt">设计解剖<span class="sep">/</span>iPod 与 iTunes</span>
+    </a>
+    <nav class="nav rseg" id="mainNav" aria-label="章节导航">
+      <span class="rseg-thumb" aria-hidden="true"></span>
+      <a href="#thesis" data-nav="thesis" class="rseg-item">引言</a>
+      <a href="#ctx" data-nav="ctx" class="rseg-item">语境</a>
+      <a href="#decision" data-nav="decision" class="rseg-item">决策</a>
+      <a href="#effect" data-nav="effect" class="rseg-item">效果与代价</a>
+      <a href="#evidence" data-nav="evidence" class="rseg-item">证据</a>
+      <a href="#refs" data-nav="refs" class="rseg-item">文献</a>
+    </nav>
+    <div class="topbar-right">
+      <span class="readout"><span id="progressNum">0</span><i>%</i></span>
+      <button class="ghost-btn" id="printBtn" type="button" aria-label="打印或导出 PDF">打印</button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+</header>
+
+<main>
+
+<div class="print-head wrap">
+  <p class="print-kicker">专业写作 · 设计解剖 · 选题 05-3</p>
+  <h1>把一千首歌揣进口袋之后</h1>
+  <p class="print-sub">iPod 与 iTunes 的协同性设计分析</p>
+  <p class="print-meta">第一代 iPod（2001.10）与 Mac 端 iTunes 2 · 汇报网页的打印版</p>
+</div>
+
+<!-- ============ HERO / 三维舞台 ============ -->
+<section class="stage" id="top">
+  <div class="stage-pin">
+    <div class="stage-glow" aria-hidden="true"></div>
+    <div class="stage-canvas" id="ipodStage" role="img" aria-label="依据官方手册照片建模的第一代 iPod 三维模型：白色面板、四角按键圆盘、160×128 单色屏，随滚动缓慢转动"></div>
+    <img class="stage-fallback" src="assets/img/hero-ipod.png" alt="第一代 iPod 产品示意，取自 Apple 手册印刷页 1">
+    <div class="stage-labels" id="stageLabels" aria-hidden="true"></div>
+
+    <div class="wrap stage-head">
+      <p class="eyebrow"><span class="ember">设计解剖</span><span class="dot-sep">·</span>选题 05-3<span class="dot-sep">·</span>2001.10.23</p>
+      <p class="stage-clock mono">01 / 06</p>
+    </div>
+
+    <div class="wrap stage-copy">
+      <div class="sc-left">
+        <h1 class="hero-title">把一千首歌<br>揣进口袋之后</h1>
+        <p class="hero-sub">iPod 与 iTunes 的协同性设计分析</p>
+        <p class="hero-lede" data-blur>2001 年 10 月 23 日，苹果发布了第一代 iPod——5 GB 硬盘，1000 首歌，399 美元，FireWire 接口。硬件素质相当的高，但更关键的是手册里的一行小字：<span class="decrypt"><i>iPod requires iTunes 2</i></span><a class="ref" href="#ref1">[1]</a>。寥寥几笔，这台随身听就能接上 Mac，把海量歌曲灌进去，且硬件十分轻便。</p>
+      </div>
+    </div>
+
+    <div class="wrap stage-copy2">
+      <div class="sc2-grid">
+        <div class="sc2-left">
+          <p class="kicker">图 5 · 手册印刷页 1</p>
+          <p class="sc2-p">圆盘占了面板将近一半，四颗按键嵌在四角，屏幕在上三分之一。滚轮滚动、Select 进入、Menu 返回——三个动作，没有一个是管理文件。</p>
+          <p class="sc2-note">屏幕、圆盘、Hold 开关、FireWire 接口——图 5 里能数清的部分，也就是这台机器全部的可操作面。模型比例取自同一张产品照，屏幕内容依手册界面重绘，非历史影像。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap stage-spec">
+      <div class="spec-row">
+        <div class="spec-i"><span class="k">对象</span><span class="v">第一代 iPod<br>Mac 端 iTunes 2</span></div>
+        <div class="spec-i"><span class="k">判断</span><span class="v">设备只是库的一个出口<br>不是第二个库</span></div>
+        <div class="spec-i"><span class="k">方法</span><span class="v">同日资料 + 官方手册<br>+ 同期评测</span></div>
+        <div class="spec-i spec-i-credit"><span class="k">说明</span><span class="v">三维模型为作者依据手册产品照建模与渲染，用作示意，不作为史料；图版仍以官方图为准。</span></div>
+      </div>
+    </div>
+
+    <div class="wrap stage-foot">
+      <span class="mono"><span class="scroll-cue"></span>Scroll</span>
+      <span class="mono">iPod + iTunes / 协同性设计分析</span>
+      <span class="mono">2001 — 2009</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 论点三联 ============ -->
+<section class="sec sec-thesis" id="thesis" data-title="论点">
+  <div class="wrap sec-inner">
+    <aside class="rail">
+      <span class="rail-num">00</span>
+      <span class="rail-t">引言</span>
+    </aside>
+    <div class="sec-body">
+      <p class="kicker" data-reveal>三个要点</p>
+      <h2 class="h2" data-reveal>一个对象，一个核心问题，一项关键决策</h2>
+      <div class="triad">
+        <article class="card card-spot" data-reveal data-spotlight style="--d:60ms">
+          <span class="card-k">对象</span>
+          <h3>第一代 iPod 与它的电脑端</h3>
+          <p>2001 年 10 月 23 日发布的第一代 iPod，与电脑端的 iTunes 2。iPod 放弃独立的曲库和文件管理，把管理交给 iTunes，自己只负责浏览与播放。</p>
+        </article>
+        <article class="card card-spot" data-reveal data-spotlight style="--d:160ms">
+          <span class="card-k">核心问题</span>
+          <h3>装得下之后，怎样管才是更好的选择</h3>
+          <p>在 2001 年的条件下，为什么这样分工比每台播放器各管各的更可行？先用 iTunes 整理 CD、再把歌传到 iPod，代价与效果又是什么 <a class="ref" href="#ref2">[2]</a>？</p>
+        </article>
+        <article class="card card-spot card-key" data-reveal data-spotlight style="--d:260ms">
+          <span class="card-k">关键决策</span>
+          <h3>曲库放在电脑，同步只朝一个方向</h3>
+          <p>同步只朝一个方向，从 Mac 到 iPod；第一次连接会把那台 Mac 认作 primary computer，换一台电脑并同意同步，原有的歌会被替换。设备端不保存一份可独立编辑的库。</p>
+        </article>
+      </div>
+      <div class="note-strip" data-reveal>
+        <span class="label label-fact">事实</span>
+        <p>「iPod requires iTunes 2」是这台机器写进规格的硬性要求 <a class="ref" href="#ref1">[1]</a>；「连接后自动下载全部歌曲与播放列表」见同稿 Auto-Sync 章节。手册第 1 页写的则是另一句：先装好最新版 iTunes。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 语境 ============ -->
+<section class="sec sec-ctx" id="ctx" data-title="语境">
+  <div class="wrap sec-inner">
+    <aside class="rail">
+      <span class="rail-num">01</span>
+      <span class="rail-t">设计语境<br>与问题界定</span>
+    </aside>
+    <div class="sec-body">
+      <p class="kicker" data-reveal>第一章</p>
+      <h2 class="h2" data-reveal>设计语境与问题界定</h2>
+      <p class="h2-sub" data-reveal>装得下之后，怎样管才是更好的选择？</p>
+      <p class="lede" data-blur>要解析这个设计，先要看当时的条件。影响最直接的有两样：硬件能装多少，以及歌从哪里来。</p>
+
+      <!-- 1.1 硬件 -->
+      <h3 class="h3" data-reveal><span class="h3-num">1.1</span>硬件：能装与好用之间</h3>
+      <div class="two-col">
+        <div class="col-text" data-reveal>
+          <p>2001 年的便携 MP3 播放器不算新鲜，真正有舒适体验的机型却不多。闪存机便宜、抗摔、操作也相对简单，但装不了几张专辑；硬盘机能装，体积和重量又上去了。曲库一大，按键就得变密，屏幕还要挤进本就不小的机身里，于是越做越小，按键布局和界面行为也常常对不上。</p>
+          <p>再具体一点。当时主流的闪存卡是 32 MB 这一档，按 128 kbps 折算还装不满十首歌，体积却比如今的 64 GB 存储卡大得多。正是存储限制，让「装得多」和「带得动」成了一道单选题。</p>
+        </div>
+        <div class="col-side" data-reveal style="--d:120ms">
+          <div class="route">
+            <span class="route-k">闪存路线</span>
+            <p>便宜、抗摔、操作简单；32 MB 量级，按 128 kbps 装不满十首歌。</p>
+          </div>
+          <div class="route">
+            <span class="route-k">硬盘路线</span>
+            <p>容量大；体积重量上升，按键变密、屏幕缩小，界面行为与按键脱节。</p>
+          </div>
+          <div class="route route-hl">
+            <span class="route-k">iPod 的位置</span>
+            <p>5 GB／1000 首（官方标称）＋ 160×128 单色屏。容量被硬件解决，管理被推给界面。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fig-row fig-row-2">
+        <figure class="fig" data-reveal data-zoom>
+          <div class="fig-frame">
+            <img src="assets/img/fig1-rio.jpg" alt="Diamond Rio PMP300 播放器正面，小屏幕与环形按键" loading="lazy" width="1000" height="1268">
+          </div>
+          <figcaption><b>图 1</b>　Diamond Rio PMP300（内置 32 MB 闪存，可插 SmartMedia 扩展）。Targaryen 摄，2011 年上传，CC0 1.0，来源：Wikimedia Commons，<a href="https://commons.wikimedia.org/wiki/File:Diamond_Rio_PMP300.jpg" target="_blank" rel="noopener">File:Diamond_Rio_PMP300.jpg</a>。原图等比缩放 <a class="ref" href="#ref3">[3]</a>。</figcaption>
+        </figure>
+        <figure class="fig" data-reveal data-zoom style="--d:120ms">
+          <div class="fig-frame">
+            <img src="assets/img/fig2-nomad.jpg" alt="Creative NOMAD Jukebox 播放器正面，屏幕下方密集排布多组按键" loading="lazy" width="1200" height="900">
+          </div>
+          <figcaption><b>图 2</b>　Creative NOMAD Jukebox（DAP）。Alex Peterson 摄于 2005 年，公有领域，来源：Wikimedia Commons，<a href="https://commons.wikimedia.org/wiki/File:Creative_Nomad_Jukebox_(DAP).jpg" target="_blank" rel="noopener">File:Creative_Nomad_Jukebox_(DAP).jpg</a>。原图等比缩放，两机展示比例不同 <a class="ref" href="#ref4">[4]</a>。</figcaption>
+        </figure>
+      </div>
+
+      <figure class="fig fig-wide" data-reveal data-zoom>
+        <div class="fig-frame">
+          <img src="assets/img/fig3-storage.jpg" alt="32 MB SmartMedia 卡与 64 GB microSD 卡并排，用于对照当年的存储量级" loading="lazy" width="1000" height="796">
+        </div>
+        <figcaption><b>图 3</b>　32 MB SmartMedia 卡与 64 GB microSD 卡（用于对比展示当时的储存硬件条件）。RetroEditor 摄，CC BY-SA 4.0，来源：Wikimedia Commons，<a href="https://commons.wikimedia.org/wiki/File:SmartMedia_32MB_SD_card.jpg" target="_blank" rel="noopener">File:SmartMedia_32MB_SD_card.jpg</a>。原图等比缩放 <a class="ref" href="#ref5">[5]</a>。</figcaption>
+      </figure>
+
+      <!-- 1.2 渠道 -->
+      <h3 class="h3" data-reveal><span class="h3-num">1.2</span>渠道：歌从 CD 来，管理没有先例</h3>
+      <div class="two-col">
+        <div class="col-text" data-reveal>
+          <p>软件这一端同样受限。CNET 在 iPod 发布两天后的 FAQ 里，把「两台电脑之间传歌」写成一件需要手动拖放的麻烦事 <a class="ref" href="#ref6">[6]</a>。设备自己管文件在当时是最常见的做法，人们还没有如今这种「软件生态」的心智模型。</p>
+          <p>歌主要来自用户自己的 CD。唱片公司推出的 MusicNet 一类订阅服务，不太允许把歌直接转到便携播放器 <a class="ref" href="#ref7">[7]</a>；合法、能快捷买歌的数字化渠道还没成熟，曲库是一张一张攒出来的。对复制的限制也不只写在服务条款里，还印在盘面上（图 4）；这张 2004 年的 CD 生产日期晚于 2001 年，但它说明这类限制确实被落实过。</p>
+          <p>iTunes 就是苹果面对这个问题给出的先导性解决方案。它比 iPod 早九个月，2001 年 1 月 9 日发布，可以导入 CD、转 MP3、整理播放列表、刻 CD，还能给 Rio、Creative 的播放器下歌 <a class="ref" href="#ref8">[8]</a>。有了这个相对成熟的数字化渠道与平台，iPod 的诞生才成为可能。</p>
+        </div>
+        <div class="col-side" data-reveal style="--d:120ms">
+          <div class="callout callout-quote">
+            <p>「把歌从一台电脑挪到另一台，还得一首首拖。」</p>
+            <span class="callout-src">CNET 的 FAQ 把当时的常规操作写成麻烦事，而不是功能 <a class="ref" href="#ref6">[6]</a></span>
+          </div>
+          <div class="callout">
+            <span class="label label-analysis">分析</span>
+            <p>设备端管理文件之所以普遍，并不是因为它更好用，而是因为在 2001 年，跨设备同步一套曲库所需的条件（接口带宽、稳定软件、合法曲源）都还没有同时具备。</p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="fig fig-wide" data-reveal data-zoom>
+        <div class="fig-frame">
+          <img src="assets/img/fig4-cd.jpg" alt="带 COPY CONTROLLED 标识的音频 CD 与封底，盘面印有未经授权不得复制的声明" loading="lazy" width="1000" height="667">
+        </div>
+        <figcaption><b>图 4</b>　带复制保护标识的音频 CD（BMG，2004 年）。盘面印有 COPY CONTROLLED 标识与「未经授权不得复制」声明；DiscoA340 摄，CC0，来源：Wikimedia Commons，<a href="https://commons.wikimedia.org/wiki/File:Audio_CD_with_Copy_Protection_(Open_Jewel_Case_–_With_Compact_Disc).jpg" target="_blank" rel="noopener">File:Audio_CD_with_Copy_Protection</a>。原图等比缩放 <a class="ref" href="#ref9">[9]</a>。</figcaption>
+      </figure>
+
+      <!-- 问题界定 -->
+      <div class="qbox" data-reveal>
+        <p class="kicker">问题的落点</p>
+        <p class="qbox-q">一千首歌，在一块 160×128 的单色屏上，到底是怎么被调度和操作的？</p>
+        <p class="qbox-p">把上面这些背景合到一起，苹果要解决的问题就清楚了——当移动设备的存储能力飞涨，怎样同时保住管理的便利与体验的舒适。落到具体设计上，问题就变成了这一块屏：一屏只有五行，却要装下一千首歌。图 5 是手册的 Getting started 页，答案在那儿。</p>
+      </div>
+
+      <figure class="fig fig-wide" data-reveal data-zoom>
+        <div class="fig-frame fig-frame-doc">
+          <img src="assets/img/fig5-manual-p1.png" alt="Apple 手册第 1 页：Getting started，步骤 1 连接 iPod，配插着 FireWire 线的 iPod 与 iBook 接口特写" loading="lazy" width="920" height="922">
+        </div>
+        <figcaption><b>图 5</b>　第一代 iPod 的连接与正面布局。Apple《iPod (Original) User Guide》印刷页 1（PDF 第 5 页，2002 年 8 月修订版，页脚「8/8/02」），作者裁切，未改变原图内容。画面可见正面圆盘、四角按键、侧面 Hold 开关与 FireWire 接口。来源：Apple Inc.，见参考文献 <a class="ref" href="#ref2">[2]</a>，原始 PDF：<a href="https://cdsassets.apple.com/live/6GJYWVAV/user/ma518_ipod_originaluserguide.pdf" target="_blank" rel="noopener">cdsassets.apple.com/…/ma518_ipod_originaluserguide.pdf</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 决策 ============ -->
+<section class="sec sec-decision" id="decision" data-title="决策">
+  <div class="wrap sec-inner">
+    <aside class="rail">
+      <span class="rail-num">02</span>
+      <span class="rail-t">关键设计选择<br>与比较分析</span>
+    </aside>
+    <div class="sec-body">
+      <p class="kicker" data-reveal>第二章</p>
+      <h2 class="h2" data-reveal>关键设计选择与比较分析</h2>
+      <p class="lede" data-blur>设备端的少按键，与电脑端的单一曲库，是同一项决策的两面：一个负责听取，一个负责编排。</p>
+
+      <!-- 2.1 界面 -->
+      <h3 class="h3" data-reveal><span class="h3-num">2.1</span>界面：极简的 HMI 带来了别样的体验</h3>
+      <p data-reveal>图 5 里，圆盘占了面板将近一半，四颗按键嵌在四角：上方 MENU，下方播放／暂停，左右是上一曲、下一曲，中间是 Select。手册把操作写得非常简单：滚轮滚动，Select 进入，Menu 返回上一级 <a class="ref" href="#ref2">[2]</a>。三个动作——移动、确认、退出，没有一个是管理文件。</p>
+
+      <div class="wheel-block" data-reveal>
+        <div class="wheel-stage">
+          <div class="wheel" id="wheel" role="group" aria-label="第一代 iPod 圆盘：拖动圆环滚动，点按四角按键与中心键">
+            <svg viewBox="0 0 420 420" class="wheel-svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="wg" cx="38%" cy="30%" r="80%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="62%" stop-color="#f0f0f0"/>
+                  <stop offset="100%" stop-color="#dedede"/>
+                </radialGradient>
+                <radialGradient id="cg" cx="42%" cy="34%" r="70%">
+                  <stop offset="0%" stop-color="#fbfbfb"/>
+                  <stop offset="100%" stop-color="#e7e7e7"/>
+                </radialGradient>
+              </defs>
+              <circle cx="210" cy="210" r="200" fill="url(#wg)" stroke="#c9c9c9" stroke-width="1.5"/>
+              <circle cx="210" cy="210" r="200" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".7"/>
+              <circle cx="210" cy="210" r="74" fill="url(#cg)" stroke="#c9c9c9" stroke-width="1.5"/>
+              <g class="ring-arcs" fill="none" stroke="#c9c9c9" stroke-width="1">
+                <path d="M210 22 v34"/><path d="M210 364 v34"/><path d="M22 210 h34"/><path d="M364 210 h34"/>
+              </g>
+            </svg>
+            <button class="hot hot-menu" data-key="menu" type="button" aria-label="MENU 键"><span>MENU</span></button>
+            <button class="hot hot-prev" data-key="prev" type="button" aria-label="上一曲"><span>◀◀</span></button>
+            <button class="hot hot-next" data-key="next" type="button" aria-label="下一曲"><span>▶▶</span></button>
+            <button class="hot hot-play" data-key="play" type="button" aria-label="播放暂停"><span>▶／❙❙</span></button>
+            <button class="hot hot-select" data-key="select" type="button" aria-label="Select 键"><span>SELECT</span></button>
+          </div>
+          <p class="wheel-hint">拖动圆环滚动 · 点按四个按键</p>
+        </div>
+
+        <div class="wheel-ui">
+          <div class="lcd wheel-screen" id="ipodScreen" aria-live="polite"></div>
+          <p class="wheel-cap" id="ipodCap">主菜单 · 第 2 / 5 项</p>
+          <div class="wheel-panel" id="wheelPanel">
+            <div class="wp-head">
+              <span class="wp-name">圆盘与四个按键</span>
+              <span class="wp-src">依据 Apple 手册印刷页 3，作者重绘</span>
+            </div>
+            <p class="wp-desc">第一代 iPod 的正面只有五个可操作区域。它们的功能不是固定的，而是跟着界面内容走——这正是按键可以少的原因。</p>
+            <ul class="wp-list">
+              <li><b>移动</b>：滚轮滚动列表或调节数值</li>
+              <li><b>确认</b>：Select 进入选中项</li>
+              <li><b>退出</b>：Menu 返回上一级</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mirror">
+        <div class="mirror-head" data-reveal>
+          <p class="kicker">一处关键对应</p>
+          <h4>五个浏览维度，是 iTunes 曲库里现成的字段</h4>
+        </div>
+        <div class="mirror-grid" data-reveal>
+          <div class="mirror-col">
+            <span class="mirror-col-t">iTunes 曲库（电脑端）</span>
+            <ul class="mirror-list" data-mirror>
+              <li data-pair="artist"><span class="mf">Artist 歌手</span></li>
+              <li data-pair="album"><span class="mf">Album 专辑</span></li>
+              <li data-pair="song"><span class="mf">Song 曲名</span></li>
+              <li data-pair="genre"><span class="mf">Genre 类型</span></li>
+              <li data-pair="composer"><span class="mf">Composer 作曲</span></li>
+              <li data-pair="playlist"><span class="mf">Playlist 播放列表</span></li>
+            </ul>
+          </div>
+          <div class="mirror-mid" aria-hidden="true">
+            <span class="mirror-arrow"></span>
+            <span class="mirror-note">只读</span>
+          </div>
+          <div class="mirror-col">
+            <span class="mirror-col-t">iPod 菜单（设备端）</span>
+            <ul class="mirror-list" data-mirror>
+              <li data-pair="artist"><span class="mf">Browse → Artists</span></li>
+              <li data-pair="album"><span class="mf">Browse → Albums</span></li>
+              <li data-pair="song"><span class="mf">Browse → Songs</span></li>
+              <li data-pair="genre"><span class="mf">Browse → Genres</span></li>
+              <li data-pair="composer"><span class="mf">Browse → Composers</span></li>
+              <li data-pair="playlist"><span class="mf">Playlists</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="mirror-foot" data-reveal><span class="label label-analysis">分析</span> 五个 Browse 维度与主菜单的 Playlists，正好对得上 iTunes 曲库的元数据字段。设备端不产生分类，只读取分类——iPod 负责的只有找到、看清、按下，这一条把「少按键」从界面技巧变成了系统分工的结果。依据 <a class="ref" href="#ref2">[2]</a> 图 6 的菜单项与 <a class="ref" href="#ref10">[10]</a> 的曲库窗口整理。</p>
+      </div>
+
+      <p data-reveal>按键少，功能没少，靠的是单键多功能。手册第 3 页：按任意键开机；暂停两分钟自动关机；机身侧面的 Hold 一按，所有按键失效，防止在口袋里误触 <a class="ref" href="#ref2">[2]</a>。到了 Now Playing 屏，滚轮不再滚列表，改成调音量；Play 键短按暂停、长按关机；Menu 键短按返回、长按开背光 <a class="ref" href="#ref2">[2]</a>。按键功能跟着界面内容走，不必给每个功能配一颗键——这是按键可以这么少的第一层原因。</p>
+
+      <div class="menuwalk" data-reveal>
+        <div class="mw-head">
+          <span class="mw-title">四层界面，每层一屏</span>
+          <div class="mw-ctrl">
+            <button type="button" class="mini-btn" data-mw="prev" aria-label="上一级">←</button>
+            <span class="mw-count"><b id="mwStep">1</b>/4</span>
+            <button type="button" class="mini-btn" data-mw="next" aria-label="下一级">→</button>
+          </div>
+        </div>
+        <div class="mw-body">
+          <div class="lcd mw-screen" id="mwScreen" aria-live="polite"></div>
+          <div class="mw-side">
+            <h5 id="mwTitle">主菜单</h5>
+            <p id="mwDesc">主菜单五项：Playlists、Browse、Extras、Settings、About。单层界面选项少、单项之后的纵深层级也不多，学习成本与操作时长都被压到很低。</p>
+            <p class="mw-meta" id="mwMeta">一屏五项，不滚动</p>
+            <p class="mw-note">依据图 6（手册印刷页 2 下半部分）转录，作者重绘为可点击版本；文字与层级未改动。</p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="fig" data-reveal data-zoom>
+        <div class="fig-frame fig-frame-doc">
+          <img src="assets/img/fig6-menus.png" alt="手册中的四层界面：主菜单、Browse 子菜单、歌曲列表、Now Playing" loading="lazy" width="818" height="564">
+        </div>
+        <figcaption><b>图 6</b>　iPod 的主菜单、Browse 子菜单、歌曲列表与 Now Playing。Apple《iPod (Original) User Guide》印刷页 2 下半部分（PDF 第 6 页，2002 年 8 月修订版），作者裁切。自左至右为主菜单、Browse 子菜单、歌曲列表与 Now Playing；标题栏右侧为电池图标，列表右侧的箭头表示下一级。来源：Apple Inc.，见参考文献 <a class="ref" href="#ref2">[2]</a>，原始 PDF 同上。</figcaption>
+      </figure>
+
+      <p data-reveal>这种单层少选项、纵深层级也不多的框架，让每层界面的学习成本变得极低，操作时长也显著降低，同时与圆盘的操作逻辑相互适配，少按键的设计才真正落地。再加上主要的管理部分已经被搬走——曲目的组织在电脑上就做完了，iPod 只负责找到、看清、按下。</p>
+
+      <!-- 2.2 决策 -->
+      <h3 class="h3" data-reveal><span class="h3-num">2.2</span>决策与管理：把库留在电脑上</h3>
+      <p data-reveal>有了极简轻便的播放端与硬件，它的管理端 iTunes 具体又是什么样的？当年新闻稿的 Auto-Sync 章节有这样的记载：连接后全部 iTunes 歌曲和播放列表会自动下载到 iPod，之后每次接回 Mac 再自动更新 <a class="ref" href="#ref1">[1]</a>（图 7）。同步只朝一个方向，从 Mac 到 iPod；第一次连接会把那台 Mac 认作 primary computer，换一台电脑并同意同步，机器里原有的歌会被替换 <a class="ref" href="#ref6">[6]</a>。</p>
+
+      <div class="syncfig" data-reveal>
+        <div class="sync-head">
+          <span class="sync-title">单向整库同步</span>
+          <div class="sync-ctrl" role="group" aria-label="切换同步情景">
+            <button type="button" class="chip is-on" data-sync="default">默认：接回原来那台 Mac</button>
+            <button type="button" class="chip" data-sync="other">假如：换一台电脑并同意同步</button>
+          </div>
+        </div>
+        <div class="sync-body" id="syncBody">
+          <div class="node node-mac">
+            <span class="node-k">Mac · iTunes 2</span>
+            <div class="lcd node-lcd">
+              <div class="lcd-title">Source</div>
+              <ul class="lcd-list">
+                <li class="lcd-sel">Library · 1,000 songs</li>
+                <li>Radio Tuner</li>
+                <li>Classical</li>
+                <li>Electronic</li>
+                <li>untitled playlist</li>
+              </ul>
+            </div>
+            <span class="node-tag tag-engrave">本文概括：曲库为唯一权威</span>
+          </div>
+
+          <div class="cable" aria-hidden="true">
+            <span class="cable-line"></span>
+            <span class="cable-dots"><i></i><i></i><i></i></span>
+            <span class="cable-k">FireWire</span>
+            <span class="cable-dir">单向 →</span>
+          </div>
+
+          <div class="node node-ipod" id="syncIpod">
+            <span class="node-k">iPod</span>
+            <div class="lcd node-lcd node-lcd-ipod">
+              <div class="lcd-title">iPod</div>
+              <ul class="lcd-list">
+                <li class="lcd-sel">Do not disconnect</li>
+                <li>&nbsp;</li>
+                <li class="lcd-center">▬▬▬▬▬▬▬</li>
+              </ul>
+            </div>
+            <span class="node-tag tag-engrave">本文概括：库的出口</span>
+          </div>
+        </div>
+        <div class="sync-log" id="syncLog">
+          <span class="log-dot"></span><span id="syncLogTxt">连接后自动传完全部歌曲与播放列表，传完提示可以断开。<a class="ref" href="#ref2">[2]</a></span>
+        </div>
+        <p class="figcap-inline">依据 <a class="ref" href="#ref1">[1]</a><a class="ref" href="#ref2">[2]</a><a class="ref" href="#ref6">[6]</a> 记载整理，作者绘制。虚线关系为本文据资料作出的推断，非厂商原文。</p>
+      </div>
+
+      <div class="fig-row fig-row-2 fig-row-doc">
+        <figure class="fig" data-reveal data-zoom>
+          <div class="fig-frame fig-frame-doc">
+            <img src="assets/img/fig7-transfer.png" alt="手册步骤 2 Transfer music：iTunes 打开后自动传输曲库，传完提示可安全断开" loading="lazy" width="934" height="330">
+          </div>
+          <figcaption><b>图 7</b>　首次连接后的自动传输步骤。Apple《iPod (Original) User Guide》印刷页 2 上半部分（PDF 第 6 页，与图 6 同页，作者分别裁切），文字写明 iTunes 打开后自动传输曲库，传完提示可以断开。来源：Apple Inc.，见 <a class="ref" href="#ref2">[2]</a>。</figcaption>
+        </figure>
+        <figure class="fig" data-reveal data-zoom style="--d:120ms">
+          <div class="fig-frame fig-frame-shot">
+            <img src="assets/img/fig8-itunes.png" alt="iTunes 2.0.2 主窗口：左栏来源与播放列表，右侧曲目列表按列显示" loading="lazy" width="420" height="205">
+          </div>
+          <figcaption><b>图 8</b>　Mac 端 iTunes 2.0.2 曲库主窗口（2001 年 12 月）。左栏列出来源与播放列表，右侧按列显示曲目资料。截图出自 Gregory Tetrault 的同期评测 <a class="ref" href="#ref10">[10]</a>；原文链接：<a href="https://www.atpm.com/7.12/itunes.shtml" target="_blank" rel="noopener">atpm.com/7.12/itunes.shtml</a>。图中界面按原图等比缩放。</figcaption>
+        </figure>
+      </div>
+
+      <div class="correction" data-reveal>
+        <div class="correction-head">
+          <span class="label label-fact">事实</span>
+          <span class="correction-t">设置分在两处：设备管「怎么听」，电脑管「装什么」</span>
+        </div>
+        <p>传输和同步相关的设置，收在 iTunes 窗口的一个面板里（图 8）：要改 iPod 的设置，在 iTunes 里选中它的图标，点 Options 按钮（手册 PDF 第 9 页／印刷页 5）。设备自己的 Settings 菜单则只负责播放偏好——shuffle、repeat、均衡器和背光（手册 PDF 第 11 页／印刷页 7）<a class="ref" href="#ref2">[2]</a>。</p>
+        <p class="correction-note">也就是说，iPod 不是没有设置入口，而是把「怎么听」留在设备上、把「装什么、怎么装」交回电脑。控制库的权限与 iTunes、与 PC 端绑定，设备只是库的一个出口。</p>
+      </div>
+
+      <!-- 2.3 比较 -->
+      <h3 class="h3" data-reveal><span class="h3-num">2.3</span>两种方案比较</h3>
+      <p data-reveal>iPod 大致分析完毕后，我们对照一下传统 MP3 的设计与使用体验。它们普遍没有把管理与聆听拆开，文件、文件夹的管理与播放都塞在设备上。歌少时还能快速搜索，歌一多找歌就像大海捞针；由于缺少线上快捷管理平台和歌曲库，批量操作歌单也不是一件轻松的事。文件浏览器里会有更深的菜单、更多的子项；硬件上则需要更多按键。</p>
+
+<div class="two-col two-col-tight">
+        <div class="col-text" data-reveal>
+          <p>苹果的这套方案在使用端十分方便，但也有前提。把管理搬到电脑，换来批量操作、播放列表和元数据整理的便利；代价是离开电脑就改不了库，只能听，一旦涉及即时的修改需求，iPod 也会手足无措 <a class="ref" href="#ref6">[6]</a>。方便的前提，是用户拥有一台装着 iTunes 的个人电脑，并且能经常用到。</p>
+          <p>只用 iTunes，库很完整，但走不出书房；只用 iPod，没有库可听。iPod 的位置在两者之间：库留在电脑，聆听随身，中间靠一根线连接。</p>
+                  </div>
+        <div class="col-side" data-reveal style="--d:100ms">
+          <div class="callout callout-quote">
+            <p>「库留在电脑，聆听随身，中间靠一根线。」</p>
+            <span class="callout-src">本文对这套分工的一句话概括：设备只读，电脑才写</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 效果 ============ -->
+<section class="sec sec-effect" id="effect" data-title="效果与代价">
+  <div class="wrap sec-inner">
+    <aside class="rail">
+      <span class="rail-num">03</span>
+      <span class="rail-t">效果、代价<br>与适用边界</span>
+    </aside>
+    <div class="sec-body">
+      <p class="kicker" data-reveal>第三章</p>
+      <h2 class="h2" data-reveal>效果、代价与适用边界：总结与启示</h2>
+
+      <h3 class="h3" data-reveal><span class="h3-num">3.1</span>效果：三步之内开始听歌</h3>
+      <div class="steps" data-reveal>
+        <div class="step"><span class="step-n">1</span><b>连线</b><p>FireWire 接 Mac，iPod 开始充电</p></div>
+        <div class="step"><span class="step-n">2</span><b>等待</b><p>iTunes 自动传完曲库，屏幕提示勿断开</p></div>
+        <div class="step"><span class="step-n">3</span><b>拔线</b><p>提示可安全断开，直接听歌</p></div>
+      </div>
+      <p data-reveal>从使用、商业和未来拓展的角度看，苹果这套「生态化＋极简化」的效果是立竿见影的，用户的使用效率获得了显著提升——首次使用只需三步：连线进行线上操作、等 iTunes 自动传完、拔线听歌 <a class="ref" href="#ref2">[2]</a>。用户甚至不需要操心文件放在哪、不需要单独建文件夹，管理动作从逐首拖放变成批量同步。</p>
+      <p data-reveal>简洁的硬件按钮排布也带来了实实在在的好处——不仅方便了操作、降低了学习成本，也更符合人机工程学：拇指单指即可操作，各个按键一直待在圆盘附近，不用横跨面板找键。这套排布也奠定了后续产品线的主基调，一直到触屏时代（图 9）：2009 年在售的四款 iPod 里，shuffle 干脆没有屏，nano 与 classic 仍用滚轮，touch 换成了一整块触摸屏；八年过去，那个圆盘还在。</p>
+
+      <figure class="fig fig-wide" data-reveal data-zoom>
+        <div class="fig-frame">
+          <img src="assets/img/fig9-family.jpg" alt="2009 年在售的四款 iPod 并排：shuffle 无屏、nano 与 classic 带滚轮、touch 为整块触摸屏" loading="lazy" width="1100" height="576">
+        </div>
+        <figcaption><b>图 9</b>　2009 年在售的四款 iPod：iPod shuffle（左起第一）、iPod nano、iPod classic、iPod touch（右）。图中屏幕与滚轮的差异用于对照滚轮界面在后续产品线中的延续与终止；Sir_Stig 摄，CC BY-SA 3.0，来源：Wikimedia Commons，<a href="https://commons.wikimedia.org/wiki/File:IPod_Family_2.png" target="_blank" rel="noopener">File:IPod_Family_2.png</a>。原图等比缩放 <a class="ref" href="#ref11">[11]</a>。</figcaption>
+      </figure>
+
+      <p data-reveal>由于 iTunes 本身只是一个应用，具备跨操作系统、跨平台迁移的能力，苹果便在 2003 年把它植入 Windows 操作系统，让 Windows 用户也用上了这款软件 <a class="ref" href="#ref12">[12]</a>。这一步把 iPod 从 Mac 用户的小众设备，推进了更大的市场。</p>
+
+      <h3 class="h3" data-reveal><span class="h3-num">3.2</span>代价：三种会立刻显形的麻烦</h3>
+      <div class="costs">
+        <article class="cost" data-reveal data-spotlight style="--d:40ms">
+          <span class="cost-k">代价 01</span>
+          <h5>与单台电脑严格绑定</h5>
+          <p>iPod 离开 iTunes 就装不了歌，iTunes 离开电脑就不存在，没有 PC，这套体系完全无法运行。歌在设备上，能改歌的权限在电脑上——这个分离平时感觉不到，可一旦换电脑、重装系统或与家人共用机器，麻烦就来了。iPod 里有什么歌，由那台被认作 primary computer 的电脑决定；换一台电脑并接受同步，歌曲、有声书与视讯都会被删除 <a class="ref" href="#ref13">[13]</a>；家庭成员在不同电脑买歌，插回原电脑后内容会互相覆盖 <a class="ref" href="#ref14">[14]</a>。</p>
+        </article>
+        <article class="cost" data-reveal data-spotlight style="--d:120ms">
+          <span class="cost-k">代价 02</span>
+          <h5>元数据必须在电脑上 100% 正确</h5>
+          <p>设备端做不了分类，所以歌手名拼错、专辑信息缺失、播放列表没整理，iPod 里就是一串乱码，而且没有补救的入口，连重命名的机会都没有。</p>
+        </article>
+        <article class="cost" data-reveal data-spotlight style="--d:200ms">
+          <span class="cost-k">代价 03</span>
+          <h5>界面的可用性边界</h5>
+          <p>160×128、单色、不能显示封面。当音乐开始带封面、带视频，这套界面自然就到了可用性的边界——不是设计做错了，而是它成立的那组条件变了。</p>
+        </article>
+      </div>
+
+      <h3 class="h3" data-reveal><span class="h3-num">3.3</span>适用边界：什么时候成立，什么时候失效</h3>
+      <div class="bounds" data-reveal>
+        <div class="bound bound-ok">
+          <span class="bound-k">成立条件</span>
+          <ul>
+            <li>用户拥有个人电脑，且能经常使用这台电脑</li>
+            <li>曲库主要来自自有 CD，且有人在电脑上整理</li>
+            <li>使用场景以「听」为主，不需要临时改库</li>
+            <li>曲库规模仍在单机可管理的范围内</li>
+          </ul>
+        </div>
+        <div class="bound bound-no">
+          <span class="bound-k">失效触发</span>
+          <ul>
+            <li>换电脑、重装系统、与家人共用机器</li>
+            <li>曲库元数据混乱，且没有修正的时间</li>
+            <li>封面与视频成为常态，小屏单色不够用</li>
+            <li>用户期待在移动端独立管理曲库</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="closing" data-reveal>
+        <p class="kicker">结论</p>
+        <p class="closing-p">总而言之，千禧年初的苹果以设备对曲库的自主权、以及换电脑时的迁移成本为代价，最大化了那个时代技术背景下的日常体验便利性。局限仍在，但生态化的思路与极简的设计，依旧是具有超前价值的。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 深色带 ============ -->
+<section class="band">
+  <div class="wrap band-in">
+    <div class="band-copy">
+      <p class="band-label">档案 · 一句话</p>
+      <p class="band-quote" data-blur>「Say hello to iPod.<br>1,000 songs in your pocket.」</p>
+      <p class="band-meta">图为展柜陈列中的初代 iPod 与标语牌。Tokumeigakarinoaoshima 摄于 2014 年，CC0，Wikimedia Commons。现场照片含玻璃反光，此处仅作氛围使用，不承担论证。</p>
+    </div>
+    <figure class="band-plate" data-reveal>
+      <img src="assets/img/museum-ipod.jpg" alt="展柜中的初代 iPod，旁边是写着 Say hello to iPod 的标语牌" loading="lazy" width="1500" height="2072">
+      <figcaption>展柜陈列 · CC0</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 04 证据 ============ -->
+<section class="sec sec-evidence" id="evidence" data-title="证据">
+  <div class="wrap sec-inner">
+    <aside class="rail">
+      <span class="rail-num">04</span>
+      <span class="rail-t">图文证据<br>与核验记录</span>
+    </aside>
+    <div class="sec-body">
+      <p class="kicker" data-reveal>证据</p>
+      <h2 class="h2" data-reveal>图从哪来，话由谁说</h2>
+
+      <div class="legend" data-reveal>
+        <div class="lg-item"><span class="label label-fact">事实</span><p>有资料记录的内容，附页码或段落位置。</p></div>
+        <div class="lg-item"><span class="label label-analysis">分析</span><p>依据资料作出的推断，标明推断依据。</p></div>
+        <div class="lg-item"><span class="label label-assume">假设</span><p>用于比较的假设方案，非历史事实。</p></div>
+      </div>
+
+      <div class="evi-grid">
+        <figure class="evi" data-reveal data-zoom style="--d:0ms">
+          <div class="evi-frame"><img src="assets/img/fig1-rio.jpg" alt="Diamond Rio PMP300" loading="lazy"></div>
+          <figcaption><b>图 1</b> Wikimedia Commons · CC0 1.0 · 等比缩放</figcaption>
+        </figure>
+        <figure class="evi" data-reveal data-zoom style="--d:60ms">
+          <div class="evi-frame"><img src="assets/img/fig2-nomad.jpg" alt="Creative NOMAD Jukebox" loading="lazy"></div>
+          <figcaption><b>图 2</b> Wikimedia Commons · 公有领域 · 等比缩放</figcaption>
+        </figure>
+        <figure class="evi" data-reveal data-zoom style="--d:120ms">
+          <div class="evi-frame"><img src="assets/img/fig3-storage.jpg" alt="32 MB SmartMedia 与 64 GB microSD" loading="lazy"></div>
+          <figcaption><b>图 3</b> Wikimedia Commons · CC BY-SA 4.0 · 等比缩放</figcaption>
+        </figure>
+        <figure class="evi" data-reveal data-zoom style="--d:180ms">
+          <div class="evi-frame"><img src="assets/img/fig4-cd.jpg" alt="带复制保护标识的音频 CD" loading="lazy"></div>
+          <figcaption><b>图 4</b> Wikimedia Commons · CC0 · 等比缩放</figcaption>
+        </figure>
+        <figure class="evi" data-reveal data-zoom style="--d:240ms">
+          <div class="evi-frame"><img src="assets/img/fig5-manual-p1.png" alt="Apple 手册印刷页 1" loading="lazy"></div>
+          <figcaption><b>图 5</b> Apple 手册 · 印刷页 1 · 作者裁切</figcaption>
+        </figure>
+        <figure class="evi" data-reveal data-zoom style="--d:300ms">
+          <div class="evi-frame"><img src="assets/img/fig6-menus.png" alt="Apple 手册四层菜单" loading="lazy"></div>
+          <figcaption><b>图 6</b> Apple 手册 · 印刷页 2 · 作者裁切</figcaption>
+        </figure>
+        <figure class="evi" data-reveal data-zoom style="--d:360ms">
+          <div class="evi-frame"><img src="assets/img/fig7-transfer.png" alt="Apple 手册自动传输步骤" loading="lazy"></div>
+          <figcaption><b>图 7</b> Apple 手册 · 印刷页 2 · 作者分别裁切</figcaption>
+        </figure>
+        <figure class="evi" data-reveal data-zoom style="--d:420ms">
+          <div class="evi-frame"><img src="assets/img/fig8-itunes.png" alt="iTunes 2.0.2 曲库窗口" loading="lazy"></div>
+          <figcaption><b>图 8</b> ATPM 同期评测 · 2001.12 · 原图未处理</figcaption>
+        </figure>
+        <figure class="evi" data-reveal data-zoom style="--d:480ms">
+          <div class="evi-frame"><img src="assets/img/fig9-family.jpg" alt="2009 年在售的四款 iPod" loading="lazy"></div>
+          <figcaption><b>图 9</b> Wikimedia Commons · CC BY-SA 3.0 · 等比缩放</figcaption>
+        </figure>
+      </div>
+
+            <div class="table-wrap" data-reveal>
+        <div class="table-head">
+          <h4>资料核验记录（节选）</h4>
+          <p>课程要求字段：资料名称｜原始出处｜使用的事实或观点｜页码或段落｜是否直接查阅。</p>
+        </div>
+        <table class="vtable">
+          <thead>
+            <tr><th>资料</th><th>原始出处</th><th>本文使用的事实或观点</th><th>位置</th><th>直接查阅</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-l="资料">[1] Apple Presents iPod</td>
+              <td data-l="出处">apple.com/newsroom, 2001-10-23</td>
+              <td data-l="使用">发布日、5 GB／1000 首、399 美元、FireWire 传输时间、requires iTunes 2、Auto-Sync</td>
+              <td data-l="位置">「Next Generation Player」「Auto-Sync」「定价」段</td>
+              <td data-l="查阅"><span class="ok">是</span></td>
+            </tr>
+            <tr>
+              <td data-l="资料">[2] iPod (Original) User Guide</td>
+              <td data-l="出处">cdsassets.apple.com PDF，页脚 8/8/02</td>
+              <td data-l="使用">连接步骤与正面按键、开关机／背光／Hold、滚轮调音、四层菜单、Options 入口</td>
+              <td data-l="位置">印刷页 1—5（PDF 5—9）</td>
+              <td data-l="查阅"><span class="ok">是</span></td>
+            </tr>
+            <tr>
+              <td data-l="资料">[3] Diamond Rio PMP300</td>
+              <td data-l="出处">Wikimedia Commons，上传 2011-07-14</td>
+              <td data-l="使用">图 1 中容量小、操作简单的闪存机型实例</td>
+              <td data-l="位置">图片页</td>
+              <td data-l="查阅"><span class="ok">是</span></td>
+            </tr>
+            <tr>
+              <td data-l="资料">[4] Creative Nomad Jukebox</td>
+              <td data-l="出处">Wikimedia Commons，摄于 2005-05-08</td>
+              <td data-l="使用">图 2 中容量大、体积与按键密度上升的硬盘机型实例</td>
+              <td data-l="位置">图片页</td>
+              <td data-l="查阅"><span class="ok">是</span></td>
+            </tr>
+            <tr>
+              <td data-l="资料">[5] SmartMedia 32MB SD card</td>
+              <td data-l="出处">Wikimedia Commons，上传 2023-07-10</td>
+              <td data-l="使用">图 3 中 32 MB 与 64 GB 的容量对照，给出当年闪存的量级</td>
+              <td data-l="位置">图片页</td>
+              <td data-l="查阅"><span class="ok">是</span>　<span class="warn">核对 CC BY-SA 4.0</span></td>
+            </tr>
+            <tr>
+              <td data-l="资料">[6] CNET iPod FAQ</td>
+              <td data-l="出处">cnet.com，2001-10-25</td>
+              <td data-l="使用">单向同步、primary computer、换机替换、手动拖放、发布两天后</td>
+              <td data-l="位置">「Music transfer」段</td>
+              <td data-l="查阅"><span class="ok">是</span></td>
+            </tr>
+            <tr>
+              <td data-l="资料">[7] Rolling Stone 年度回顾</td>
+              <td data-l="出处">rollingstone.com，2001-12-26</td>
+              <td data-l="使用">Napster 诉讼、MusicNet 不能转便携设备／不能刻 CD</td>
+              <td data-l="位置">「2001 Winners / Losers」段</td>
+              <td data-l="查阅"><span class="ok">是</span></td>
+            </tr>
+            <tr>
+              <td data-l="资料">[8] iTunes 1.0 发布</td>
+              <td data-l="出处">apple.com/newsroom, 2001-01-09</td>
+              <td data-l="使用">导入 CD、转 MP3、播放列表、刻 CD、可向 Rio／Creative 传歌</td>
+              <td data-l="位置">功能清单</td>
+              <td data-l="查阅"><span class="ok">是</span></td>
+            </tr>
+            <tr>
+              <td data-l="资料">[9] Audio CD with Copy Protection</td>
+              <td data-l="出处">Wikimedia Commons，上传 2023-10-14</td>
+              <td data-l="使用">图 4 中 COPY CONTROLLED 标识与复制限制声明</td>
+              <td data-l="位置">盘面与封底</td>
+              <td data-l="查阅"><span class="ok">是</span>　<span class="warn">核对 CC0</span></td>
+            </tr>
+            <tr>
+              <td data-l="资料">[10] iTunes 2.0.2 评测</td>
+              <td data-l="出处">atpm.com 7(12)，2001-12</td>
+              <td data-l="使用">图 8 中 Mac 端 iTunes 曲库主窗口</td>
+              <td data-l="位置">截图</td>
+              <td data-l="查阅"><span class="ok">是</span></td>
+            </tr>
+            <tr>
+              <td data-l="资料">[11] iPod Family 2</td>
+              <td data-l="出处">Wikimedia Commons，上传 2009-03-19</td>
+              <td data-l="使用">图 9 中四款 iPod 的形态差异：无屏／滚轮／整块触摸屏</td>
+              <td data-l="位置">图片页</td>
+              <td data-l="查阅"><span class="ok">是</span>　<span class="warn">核对 CC BY-SA 3.0</span></td>
+            </tr>
+            <tr>
+              <td data-l="资料">[12] iTunes for Windows</td>
+              <td data-l="出处">apple.com/newsroom, 2003-10-16</td>
+              <td data-l="使用">Windows 用户可用 iTunes 同步，机制原样迁移</td>
+              <td data-l="位置">首段与第二段</td>
+              <td data-l="查阅"><span class="ok">是</span></td>
+            </tr>
+            <tr>
+              <td data-l="资料">[13] iPod classic User Guide</td>
+              <td data-l="出处">cdsassets.apple.com PDF，2012</td>
+              <td data-l="使用">换库即删除原有歌曲、有声书与视讯的规则</td>
+              <td data-l="位置">英文版 PDF 第 19 页</td>
+              <td data-l="查阅"><span class="ok">是</span></td>
+            </tr>
+            <tr>
+              <td data-l="资料">[14] iLounge 用户问答</td>
+              <td data-l="出处">ilounge.com，2009-01-17</td>
+              <td data-l="使用">家庭多电脑同步导致内容覆盖的个别案例</td>
+              <td data-l="位置">提问与回答首段</td>
+              <td data-l="查阅"><span class="ok">是</span>　<span class="warn">属个别体验</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-foot">表中 14 项资料均已打开原页面或原文件核对过标题、日期与相关段落；图片类资料（<a class="ref" href="#ref3">[3]</a><a class="ref" href="#ref4">[4]</a><a class="ref" href="#ref5">[5]</a><a class="ref" href="#ref9">[9]</a><a class="ref" href="#ref11">[11]</a>）的作者、许可协议与上传日期均在 Wikimedia Commons 页面确认；只作分析视角、未读全文的文献已从参考文献中删除，不再列入本表。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 参考文献 ============ -->
+<section class="sec sec-refs" id="refs" data-title="文献">
+  <div class="wrap sec-inner">
+    <aside class="rail">
+      <span class="rail-num">05</span>
+      <span class="rail-t">参考文献</span>
+    </aside>
+    <div class="sec-body">
+      <p class="kicker" data-reveal>GB/T 7714 · 顺序编码</p>
+      <h2 class="h2" data-reveal>参考文献</h2>
+      <ol class="reflist" data-reveal>
+        <li id="ref1"><span class="rn">[1]</span> Apple Inc. Apple Presents iPod[EB/OL]. (2001-10-23)[2026-11-26]. <a href="https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/" target="_blank" rel="noopener">apple.com/newsroom/2001/10/23Apple-Presents-iPod/</a></li>
+        <li id="ref2"><span class="rn">[2]</span> Apple Inc. iPod (Original) User Guide[EB/OL]. (2002-08-08)[2026-11-26]. <a href="https://cdsassets.apple.com/live/6GJYWVAV/user/ma518_ipod_originaluserguide.pdf" target="_blank" rel="noopener">cdsassets.apple.com/…/ma518_ipod_originaluserguide.pdf</a></li>
+        <li id="ref3"><span class="rn">[3]</span> TARGARYEN. Diamond Rio PMP300[EB/OL]. Wikimedia Commons, (2011-07-14)[2026-11-26]. <a href="https://commons.wikimedia.org/wiki/File:Diamond_Rio_PMP300.jpg" target="_blank" rel="noopener">File:Diamond_Rio_PMP300.jpg</a></li>
+        <li id="ref4"><span class="rn">[4]</span> PETERSON A. Creative Nomad Jukebox (DAP)[EB/OL]. Wikimedia Commons, (2005-05-08)[2026-11-26]. <a href="https://commons.wikimedia.org/wiki/File:Creative_Nomad_Jukebox_(DAP).jpg" target="_blank" rel="noopener">File:Creative_Nomad_Jukebox_(DAP).jpg</a></li>
+        <li id="ref5"><span class="rn">[5]</span> RETROEDITOR. SmartMedia 32MB SD card[EB/OL]. Wikimedia Commons, (2023-07-10)[2026-12-01]. <a href="https://commons.wikimedia.org/wiki/File:SmartMedia_32MB_SD_card.jpg" target="_blank" rel="noopener">File:SmartMedia_32MB_SD_card.jpg</a></li>
+        <li id="ref6"><span class="rn">[6]</span> CNET. iPod FAQ explains music transfer limits, Using iPod as a FireWire drive, Reset &amp; more; iTunes FAQ also[EB/OL]. (2001-10-25)[2026-11-26]. <a href="https://www.cnet.com/tech/computing/ipod-faq-explains-music-transfer-limits-using-ipod-as-a-firewire-drive-reset-amp-more-itunes-faq-also" target="_blank" rel="noopener">cnet.com/tech/computing/ipod-faq-explains-music-transfer-limits…</a></li>
+        <li id="ref7"><span class="rn">[7]</span> KUSHNER D. The Digital Beat: The Year in Digital Music[EB/OL]. (2001-12-26)[2026-11-26]. <a href="https://www.rollingstone.com/music/music-news/the-digital-beat-the-year-in-digital-music-191094/" target="_blank" rel="noopener">rollingstone.com/music/music-news/the-digital-beat…</a></li>
+        <li id="ref8"><span class="rn">[8]</span> Apple Inc. Apple Introduces iTunes — World&#39;s Best and Easiest To Use Jukebox Software[EB/OL]. (2001-01-09)[2026-11-26]. <a href="https://www.apple.com/newsroom/2001/01/09Apple-Introduces-iTunes-Worlds-Best-and-Easiest-To-Use-Jukebox-Software" target="_blank" rel="noopener">apple.com/newsroom/2001/01/09Apple-Introduces-iTunes…</a></li>
+        <li id="ref9"><span class="rn">[9]</span> DISCOA340. Audio CD with Copy Protection (Open Jewel Case – With Compact Disc)[EB/OL]. Wikimedia Commons, (2023-10-14)[2026-12-01]. <a href="https://commons.wikimedia.org/wiki/File:Audio_CD_with_Copy_Protection_(Open_Jewel_Case_–_With_Compact_Disc).jpg" target="_blank" rel="noopener">File:Audio_CD_with_Copy_Protection…</a></li>
+        <li id="ref10"><span class="rn">[10]</span> TETRAULT G. Review: iTunes 2.0.2[EB/OL]. About This Particular Macintosh, 7(12). (2001-12)[2026-11-26]. <a href="https://www.atpm.com/7.12/itunes.shtml" target="_blank" rel="noopener">atpm.com/7.12/itunes.shtml</a></li>
+        <li id="ref11"><span class="rn">[11]</span> SIR STIG. iPod Family 2[EB/OL]. Wikimedia Commons, (2009-03-19)[2026-12-01]. <a href="https://commons.wikimedia.org/wiki/File:IPod_Family_2.png" target="_blank" rel="noopener">File:IPod_Family_2.png</a></li>
+        <li id="ref12"><span class="rn">[12]</span> Apple Inc. Apple Launches iTunes for Windows[EB/OL]. (2003-10-16)[2026-11-26]. <a href="https://www.apple.com/newsroom/2003/10/16Apple-Launches-iTunes-for-Windows" target="_blank" rel="noopener">apple.com/newsroom/2003/10/16Apple-Launches-iTunes-for-Windows</a></li>
+        <li id="ref13"><span class="rn">[13]</span> Apple Inc. iPod classic User Guide[EB/OL]. (2012)[2026-11-26]. <a href="https://cdsassets.apple.com/live/6GJYWVAV/user/ma1195_ipod_classic_160gb_user_guide.pdf" target="_blank" rel="noopener">cdsassets.apple.com/…/ma1195_ipod_classic_160gb_user_guide.pdf</a></li>
+        <li id="ref14"><span class="rn">[14]</span> HOLLINGTON J. Using an iPod on more than one computer[EB/OL]. (2009-01-17)[2026-11-26]. <a href="https://www.ilounge.com/index.php/articles/comments/using-an-ipod-on-more-than-one-computer" target="_blank" rel="noopener">ilounge.com/…/using-an-ipod-on-more-than-one-computer</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 说明 ============ -->
+<section class="sec sec-note" id="note" data-title="说明">
+  <div class="wrap sec-inner">
+    <aside class="rail">
+      <span class="rail-num">06</span>
+      <span class="rail-t">AI 参与<br>与使用说明</span>
+    </aside>
+    <div class="sec-body">
+      <h2 class="h2 h2-sm" data-reveal>AI 参与说明</h2>
+      <div class="note-grid">
+        <div data-reveal>
+          <h5>工具</h5>
+          <p>使用工具：WorkBuddy（腾讯混元）+ LLM（DeepSeek V4 PRO），用于资料线索检索、结构草拟、句式与引用格式检查；另调用设计分析、去 AI 味、论文去 AI 化、学术写作与文献核验等辅助规则。成稿写作、最终参考文献范围选定，以及最终各项核对由本人完成。</p>
+        </div>
+        <div data-reveal style="--d:80ms">
+          <h5>环节</h5>
+          <p>使用环节：整理作业要求与选题范围；给出检索关键词与官方资料线索；生成仅供改写的第四稿文本与自绘分析图草稿；检查段落衔接、句式密度与连接词；核对 GB/T 7714 条目与正文编号是否对应。</p>
+        </div>
+        <div data-reveal style="--d:160ms">
+          <h5>核验</h5>
+          <p>处理与核验：逐条打开可访问的官方新闻稿与手册 PDF，按键、菜单与设置入口的表述以手册印刷页为准；对只见到检索摘录的资料在核验记录中如实标注，未补造信息。图 1—图 6 为原资料裁切或原样引用，不含 AI 生成图像。</p>
+        </div>
+        <div data-reveal style="--d:240ms">
+          <h5>关于本网页</h5>
+          <p>网页为课程汇报的呈现形式，文字内容取自本人提交的文稿；版式与前端交互由 WorkBuddy 辅助实现，未由 AI 生成正文观点或图注。网页版与文稿如有出入，以提交文档为准。</p>
+        </div>
+      </div>
+      <p class="footnote" data-reveal>本页为汇报用网页，含交互演示；打印时自动切换为静态版式。图片版权与使用条件见各图注，进入课程 Wiki 公开版前须逐一确认。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-l">
+      <span class="brand-mark">FN</span>
+      <p>设计解剖 · 第五稿<br>2026 年 11 月</p>
+    </div>
+    <div class="foot-r">
+      <p>把一千首歌揣进口袋之后：iPod 与 iTunes 的协同性设计分析</p>
+      <p class="foot-mono">← / → 切换章节 · 点击图版放大 · 拖动指针转动模型</p>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大查看" hidden>
+  <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+  <figure class="lb-fig">
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
+
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/js/ipod3d.js"></script>
+<script src="assets/js/splittext.js"></script>
+<script src="assets/js/rubbersegment.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/ipodui.js"></script>
+<script src="assets/js/magnetlines.js"></script>
+</body>
+</html>
